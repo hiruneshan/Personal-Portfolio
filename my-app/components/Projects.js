@@ -1,177 +1,80 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Container, OverlayTrigger, Tooltip } from 'react-bootstrap';
-import { Github, ExternalLink } from 'lucide-react';
-import Image from 'next/image';
+import { useState } from 'react';
+import { featured, more } from '../data/content';
 import styles from '../styles/Projects.module.css';
-const Projects = () => {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await fetch('/api/projects');
-        const data = await response.json();
-        
-        // Only show top 4 ranked projects in the main cards
-        const topProjects = data.projects
-          .filter(p => p.rank >= 1 && p.rank <= 4)
-          .sort((a, b) => a.rank - b.rank);
-          
-        setProjects(topProjects);
-      } catch (error) {
-        console.error('Error fetching projects:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+// Label [background, text] per kind. A new kind falls back to cream.
+const LABELS = {
+  Web: ['var(--orange)', 'var(--line)'],
+  Data: ['var(--gold)', 'var(--line)'],
+  Algorithms: ['var(--ember)', 'var(--cream)'],
+  'C++': ['var(--cream)', 'var(--line)'],
+  Java: ['var(--teal)', 'var(--cream)'],
+};
+const FILTERS = ['All', ...new Set(more.map((p) => p.kind))];
 
-    fetchProjects();
-  }, []);
+// Case study / source / live links; any that are empty are skipped.
+function Links({ p, className }) {
+  const links = [[p.study, 'case study'], [p.code, '</> source'], [p.live, '▶ live']].filter(([url]) => url);
+  if (!links.length) return null;
+  return (
+    <span className={className}>
+      {links.map(([url, label]) => (
+        <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>
+      ))}
+    </span>
+  );
+}
 
-
-
-  if (loading) {
-    return <div className={styles.projectContainer}>Loading...</div>;
-  }
+export default function Projects() {
+  const [filter, setFilter] = useState('All');
+  const shown = filter === 'All' ? more : more.filter((p) => p.kind === filter);
 
   return (
-    <section id="projects" className={styles.projectsSection}>
-      <Container>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Some Things I&apos;ve Built</h2>
-        </div>
+    <section id="projects" className="wrap section">
+      <h2 className="px title"><span>03.</span> Things I’ve Built</h2>
 
-        <div className={styles.projectsGrid}>
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              className={styles.projectCard}
-              // Animation Logic: Odd from Right (100), Even from Left (-100)
-              initial={{
-                opacity: 0,
-                x: index % 2 === 0 ? -100 : 100
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0
-              }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{
-                duration: 0.8,
-                ease: "easeOut",
-                delay: index * 0.1 // Slight stagger for sequential feel
-              }}
-            >
-              {/* Background Image Layer */}
-              <div className={styles.cardBackground}>
-                <Image
-                  src={project.imageUrl}
-                  alt={project.title}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                />
-              </div>
+      <div className={styles.featured}>
+        {featured.map((p) => (
+          <article key={p.title} className={styles.card}>
+            <div className={styles.cardTop}>
+              <span className={styles.kind}>{p.kind}</span>
+              <Links p={p} className={styles.links} />
+            </div>
+            <h3 className={`px ${styles.cardTitle}`}>{p.title}</h3>
+            <p className={styles.desc}>{p.desc}</p>
+            <div className={styles.tags}>
+              {p.tech.map((t) => <span key={t} className="chip">{t}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
 
-              {/* Foreground Content Layer */}
-              <div className={styles.cardContent}>
-                {/* Top Left Links on Hover */}
-                <div className={styles.cardLinksHover}>
-                  {project.GitHub ? (
-                    <a
-                      href={project.GitHub}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cardLink}
-                    >
-                      <Github size={24} />
-                    </a>
-                  ) : (
-                    <OverlayTrigger
-                      placement="top"
-                      overlay={
-                        <Tooltip id={`tooltip-hover-${index}`} className={styles.repoTooltip}>
-                          This is a private repository, please contact the owner for a code review
-                        </Tooltip>
-                      }
-                    >
-                      <a
-                        href="#"
-                        className={styles.cardLink}
-                        onClick={(e) => e.preventDefault()}
-                        style={{ cursor: 'pointer' }}
-                      >
-                        <Github size={24} />
-                      </a>
-                    </OverlayTrigger>
-                  )}
-
-                  {project.Link && (
-                    <a href={project.Link} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
-                      <ExternalLink size={24} />
-                    </a>
-                  )}
-                </div>
-
-                <h3 className={styles.cardTitle}>
-                  {project.title}
-                  <div className={styles.cardLinks}>
-                    {project.GitHub ? (
-                      <a
-                        href={project.GitHub}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.cardLink}
-                      >
-                        <Github size={20} />
-                      </a>
-                    ) : (
-                      <OverlayTrigger
-                        placement="top"
-                        overlay={
-                          <Tooltip id={`tooltip-title-${index}`} className={styles.repoTooltip}>
-                            This is a private repository, please contact the owner for a code review
-                          </Tooltip>
-                        }
-                      >
-                        <a
-                          href="#"
-                          className={styles.cardLink}
-                          onClick={(e) => e.preventDefault()}
-                          style={{ cursor: 'pointer' }}
-                        >
-                          <Github size={20} />
-                        </a>
-                      </OverlayTrigger>
-                    )}
-
-                    {project.Link && (
-                      <a href={project.Link} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
-                        <ExternalLink size={20} />
-                      </a>
-                    )}
-                  </div>
-                </h3>
-
-                <div
-                  className={styles.cardDescription}
-                  dangerouslySetInnerHTML={{ __html: project.description }}
-                />
-
-                <ul className={styles.cardTech}>
-                  {project.technologies.slice(0, 4).map((tech, i) => (
-                    <li key={i}>{tech}</li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
+      <div className={styles.moreHead}>
+        <h3 className="px boxTitle"># cartridges</h3>
+        <div className={styles.filters} role="group" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button key={f} className={styles.filter} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              {f}
+            </button>
           ))}
         </div>
-      </Container>
+      </div>
+
+      <div className={styles.carts}>
+        {shown.map((p) => (
+          <article key={p.title} className={styles.cart}>
+            <div className={styles.label} style={{ background: (LABELS[p.kind] || [])[0], color: (LABELS[p.kind] || [])[1] }}>
+              <span className={styles.cartKind}>{p.kind}</span>
+              <h4 className={styles.cartTitle}>{p.title}</h4>
+              <p className={styles.cartDesc}>{p.desc}</p>
+            </div>
+            <div className={styles.cartFoot}>
+              <span>{p.tech.join(' · ')}</span>
+              <Links p={p} className={styles.cartLinks} />
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
-};
-
-export default Projects;
+}

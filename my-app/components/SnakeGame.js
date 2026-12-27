@@ -186,13 +186,13 @@ export default function SnakeGame({ customAutoPlay = null, isPaused = false }) {
     // Render
     useEffect(() => {
         const context = canvasRef.current.getContext('2d');
-        context.fillStyle = '#041036';
+        context.fillStyle = '#12222e';
         context.fillRect(0, 0, TILE_COUNT, TILE_COUNT);
 
-        context.fillStyle = '#FF0055';
+        context.fillStyle = '#fe7f2d';
         context.fillRect(food.x, food.y, 1, 1);
 
-        context.fillStyle = '#64ffda';
+        context.fillStyle = '#f2c14e';
         snake.forEach(segment => {
             context.fillRect(segment.x, segment.y, 1, 1);
         });

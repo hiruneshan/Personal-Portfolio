@@ -1,73 +1,53 @@
 import { useEffect, useState } from 'react';
 import styles from '../styles/SnakeGameModal.module.css';
 import SnakeGame from './SnakeGame';
-import AStarTestingSnakeGame from './AStarSnakeGame';
+import AStarSnakeGame from './AStarSnakeGame';
 
-export default function SnakeGameModal({ isOpen, onClose }) {
-    const [gameMode, setGameMode] = useState('normal');
-    const [isDocOpen, setIsDocOpen] = useState(false);
+export default function SnakeGameModal({ onClose }) {
+  const [aiMode, setAiMode] = useState(false);
+  const [docOpen, setDocOpen] = useState(false);
 
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
-    }, [isOpen]);
+  // Lock page scroll and close on Escape while open.
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
 
-    if (!isOpen) return null;
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      <div className={styles.modal} role="dialog" aria-modal="true" aria-label="Snake game" onClick={(e) => e.stopPropagation()}>
+        <button className={styles.close} onClick={onClose} aria-label="Close">×</button>
 
-    return (
-        <div className={styles.modalOverlay} onClick={onClose}>
-            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-                <button className={styles.closeButton} onClick={onClose}>
-                    &times;
-                </button>
+        {aiMode ? <AStarSnakeGame isPaused={docOpen} /> : <SnakeGame isPaused={docOpen} />}
 
-                <div style={{ position: 'relative' }}>
-                    {gameMode === 'normal' ? <SnakeGame isPaused={isDocOpen} /> : <AStarTestingSnakeGame isPaused={isDocOpen} />}
+        {docOpen && (
+          <div className={styles.doc}>
+            <button className={styles.close} onClick={() => setDocOpen(false)} aria-label="Close notes">×</button>
+            <p>
+              This mode is played by an <b>algorithm-driven player</b> using <b>A* pathfinding</b>. Every tick it
+              finds the <b>shortest safe path</b> to the food by weighing the distance travelled against an
+              estimate of the distance left. The snake’s body counts as <b>obstacles</b>, the grid <b>wraps around</b>,
+              and the path is recalculated as the board changes. When no path exists, a <b>flood-fill fallback</b>
+              picks the move with the most open space. It’s deterministic logic, not machine learning. When the
+              snake finally runs out of room on the <b>15×15 grid</b>, the score resets.
+            </p>
+          </div>
+        )}
 
-                    {isDocOpen && (
-                        <div className={styles.docPopup} style={{ overflowY: 'hidden' }}>
-                            <button className={styles.closeDocButton} onClick={() => setIsDocOpen(false)}>&times;</button>
-                            <p>
-                                This Snake game features an <span style={{ color: '#64ffda', fontWeight: 'bold' }}>algorithm-driven player</span> that uses the <span style={{ color: '#64ffda', fontWeight: 'bold' }}>A* (A-Star) pathfinding algorithm</span> to automatically navigate the board. The system continuously calculates the <span style={{ color: '#64ffda', fontWeight: 'bold' }}>shortest and safest path</span> to the food by evaluating both the <span style={{ color: '#64ffda', fontWeight: 'bold' }}>distance traveled</span> and an <span style={{ color: '#64ffda', fontWeight: 'bold' }}>estimated distance to the goal</span>, enabling efficient real-time decision-making. It treats the snake's body as <span style={{ color: '#64ffda', fontWeight: 'bold' }}>obstacles to avoid</span>, accounts for the <span style={{ color: '#64ffda', fontWeight: 'bold' }}>wrap-around grid mechanics</span>, and updates dynamically as the game state changes. If a direct path to the food is not available, it switches to a <span style={{ color: '#64ffda', fontWeight: 'bold' }}>safety fallback strategy</span>, selecting the safest possible move to stay alive. This results in smooth and intelligent gameplay driven by <span style={{ color: '#64ffda', fontWeight: 'bold' }}>deterministic decision-making logic</span>, rather than randomness or machine learning. Note that when the snake runs out of space and can no longer avoid itself, the <span style={{ color: '#64ffda', fontWeight: 'bold' }}>score resets</span> — this is an intentional consequence of the limited <span style={{ color: '#64ffda', fontWeight: 'bold' }}>15×15 grid</span>.
-                            </p>
-                        </div>
-                    )}
-                </div>
-
-                <div className={styles.toggleContainer} style={{ justifyContent: gameMode === 'astar' ? 'center' : 'center', gap: '1rem' }}>
-                    <button
-                        className={styles.toggleButton}
-                        onClick={() => {
-                            setGameMode(gameMode === 'normal' ? 'astar' : 'normal');
-                            setIsDocOpen(false);
-                        }}
-                    >
-                        {gameMode === 'normal' ? "Watch AI Play (A* Algorithm)" : "Play Normal Game"}
-                    </button>
-                    {gameMode === 'astar' && (
-                        <button
-                            className={styles.toggleButton}
-                            onClick={() => setIsDocOpen(!isDocOpen)}
-                        >
-                            Read Documentation
-                        </button>
-                    )}
-                </div>
-            </div>
+        <div className={styles.actions}>
+          <button className={styles.action} onClick={() => { setAiMode(!aiMode); setDocOpen(false); }}>
+            {aiMode ? 'Play it yourself' : 'Watch AI play (A*)'}
+          </button>
+          {aiMode && (
+            <button className={styles.action} onClick={() => setDocOpen(!docOpen)}>How it works</button>
+          )}
         </div>
-    );
-}
-
-export function SnakeGameButton({ onClick }) {
-    return (
-        <button className={styles.floatingButton} onClick={onClick} title="Play Snake">
-            🎮
-        </button>
-    )
+      </div>
+    </div>
+  );
 }

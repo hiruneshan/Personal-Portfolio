@@ -1,90 +1,62 @@
-.contactSection {
-    padding: 100px 0 20px 0;
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto;
-    margin-bottom: 0;
-    pointer-events: none;
-    position: relative;
-    z-index: 1;
-    font-family: 'Calibre', 'Inter', sans-serif;
+.contact { padding-top: 120px; text-align: center; scroll-margin-top: 72px; }
+.contact :global(.title) { margin-bottom: 0; font-size: clamp(44px, 7vw, 64px); }
+
+.text { max-width: 520px; margin: 24px auto 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.cta { margin-top: 40px; min-height: 56px; padding: 0 32px; }
+
+.socials { display: flex; justify-content: center; gap: 12px; margin-top: 40px; }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--cream);
+  transition: transform 0.2s;
+}
+.socials a:hover { color: var(--orange); transform: translateY(-2px); }
+
+/* pixel sunset over the city */
+.skyline { position: relative; height: 260px; margin-top: 64px; overflow: hidden; }
+
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sun span { display: block; }
+
+.city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
 }
 
-.sectionNumber {
-    display: block;
-    color: var(--color-accent);
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    font-size: 16px;
-    margin-bottom: 20px;
+/* lit windows: dark gridlines over a warm fill */
+.building {
+  flex-shrink: 1;
+  background:
+    linear-gradient(90deg, #07101a 0 7px, transparent 7px 12px) 0 0 / 16px 100%,
+    linear-gradient(#07101a 0 10px, transparent 10px 16px) 0 0 / 100% 20px,
+    #6b5520;
 }
 
-.title {
-    font-size: 55px;
-    font-weight: 500;
-    color: var(--color-text-primary);
-    margin-bottom: 20px;
-    font-family: 'VT323', monospace;
-
-    /* PIXELATED TEXT SHADOW EFFECT */
-    text-shadow:
-        2px 2px 0px #000,
-        -2px -2px 0px #000,
-        2px -2px 0px #000,
-        -2px 2px 0px #000,
-        2px 0px 0px #000,
-        -2px 0px 0px #000,
-        0px 2px 0px #000,
-        0px -2px 0px #000,
-        4px 4px 0px #1a2c38,
-        4px 6px 0px #1a2c38,
-        6px 6px 0px #1a2c38;
-}
-
-.description {
-    color: var(--color-text-secondary);
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 50px;
-    font-family: 'Share Tech Mono', 'VT323', monospace;
-}
-
-.emailButton {
-    color: var(--color-accent);
-    background-color: transparent;
-    border: 1px solid var(--color-accent);
-    border-radius: 4px;
-    padding: 1.25rem 1.75rem;
-    font-size: 14px;
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-    display: inline-block;
-}
-
-.emailButton:hover {
-    background-color: rgba(254, 127, 45, 0.1);
-    color: var(--color-accent);
-    text-decoration: none;
-    transform: translate(-5px, -5px);
-    box-shadow: 5px 5px 0 0 var(--color-accent);
-}
-
-@media (max-width: 768px) {
-    .title {
-        font-size: 36px;
-    }
-
-    .contactSection {
-        padding-bottom: 0;
-        margin-bottom: 0;
-    }
-}
-
-.contactSection h2,
-.contactSection p,
-.contactSection a,
-.contactSection button {
-    pointer-events: auto;
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  background: #07101a;
+  font-size: 13px;
+  color: var(--faint);
 }

@@ -1,128 +1,86 @@
-.modalOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    backdrop-filter: blur(5px);
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
 }
 
-.modalContent {
-    background: var(--color-bg-primary);
-    padding: 2rem;
-    border-radius: 12px;
-    border: 1px solid var(--color-accent);
-    box-shadow: 0 0 20px rgba(254, 127, 45, 0.2);
-    position: relative;
-    max-width: 90%;
-    max-height: 90%;
-    overflow: auto;
+.modal {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  padding: 40px 32px 28px;
+  background: var(--ink);
+  border: 4px solid var(--line);
+  box-shadow: 6px 6px 0 var(--orange);
 }
 
-.closeButton {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: transparent;
-    border: none;
-    color: var(--color-text-secondary);
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: color 0.3s ease;
+.close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font-size: 26px;
+  cursor: pointer;
 }
+.close:hover { color: var(--orange); }
 
-.closeButton:hover {
-    color: var(--color-accent);
+.doc {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow-y: auto;
+  padding: 48px 32px;
+  background: rgba(11, 22, 30, 0.98);
+  font-size: 16px;
+  line-height: 1.6;
 }
+.doc b { color: var(--gold); font-weight: 400; }
 
+.actions { display: flex; justify-content: center; gap: 16px; margin-top: 20px; }
+.action {
+  padding: 10px 16px;
+  border: 1px solid var(--orange);
+  border-radius: 4px;
+  background: none;
+  color: var(--orange);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.action:hover { background: rgba(254, 127, 45, 0.1); }
+
+/* the pixel SNAKE button on the page */
 .floatingButton {
-    position: fixed;
-    bottom: 20px;
-    left: 40px;
-    /* Adjusted to align with navbar */
-    background-color: var(--color-bg-primary);
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    z-index: 999;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: all 0.3s ease;
-    font-size: 1.5rem;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--cream);
+  color: var(--line);
+  border: 3px solid var(--line);
+  box-shadow: 4px 4px 0 #000;
+  font-family: var(--font-pixel), monospace;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+.floatingButton:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--orange); }
 
-.floatingButton:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(254, 127, 45, 0.3);
-    background-color: rgba(254, 127, 45, 0.1);
-}
-
-.toggleContainer {
-    display: flex;
-    justify-content: center;
-    margin-top: 1rem;
-}
-
-.toggleButton {
-    background-color: transparent;
-    border: 1px solid var(--color-accent);
-    color: var(--color-accent);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.toggleButton:hover {
-    background-color: rgba(254, 127, 45, 0.1);
-}
-
-.docPopup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 600px;
-    height: auto;
-    max-height: 80vh;
-    background-color: rgba(4, 16, 54, 0.98);
-    border-radius: 12px;
-    padding: 2.5rem;
-    box-sizing: border-box;
-    z-index: 2000;
-    overflow-y: auto;
-    font-family: 'Share Tech Mono', 'VT323', monospace;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: var(--color-text-primary);
-    backdrop-filter: blur(8px);
-    border: 2px solid var(--color-accent);
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-}
-
-.closeDocButton {
-    position: absolute;
-    top: 5px;
-    right: 10px;
-    background: transparent;
-    border: none;
-    color: var(--color-text-secondary);
-    font-size: 1.2rem;
-    cursor: pointer;
-}
-
-.closeDocButton:hover {
-    color: var(--color-accent);
+/* needs arrow keys, so desktop only */
+@media (max-width: 768px) {
+  .floatingButton { display: none; }
 }
