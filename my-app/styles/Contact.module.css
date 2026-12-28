@@ -51,6 +51,12 @@
     #6b5520;
 }
 
+/* phones: fewer buildings, so the sun shows */
+@media (max-width: 600px) {
+  .skyline { height: 200px; }
+  .building:nth-child(4), .building:nth-child(n + 8) { display: none; }
+}
+
 .footer {
   display: flex;
   justify-content: center;
@@ -60,3 +66,11 @@
   font-size: 13px;
   color: var(--faint);
 }
+/* underline draws in from left to right */
+.footer a {
+  padding-block: 3px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.footer a:hover, .footer a:focus-visible { background-size: 100% 1px; }
