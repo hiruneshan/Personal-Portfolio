@@ -1,14 +1,15 @@
 // All page copy lives here, so text changes never touch the components.
 
 export const stack = [
-  ['languages', ['Python', 'TypeScript', 'JavaScript', 'Java', 'C++', 'C']],
-  ['ai', ['RAG', 'LLM agents', 'tool calling', 'LLM evals']],
-  ['llm_apis', ['OpenAI API', 'Claude API', 'OpenAI Agents SDK']],
+  ['languages', ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C++', 'C', 'Bash']],
+  ['ai', ['RAG', 'LLM agents', 'tool calling', 'structured outputs', 'LLM evals']],
+  ['ai_tools', ['OpenAI SDK', 'OpenAI Agents SDK', 'OpenRouter', 'ONNX Runtime', 'TensorFlow/Keras']],
   ['retrieval', ['embeddings', 'hybrid search', 'reranking', 'FAISS', 'ChromaDB']],
-  ['frontend', ['React', 'Angular', 'HTML', 'CSS']],
-  ['backend', ['Node.js', 'Express', 'REST APIs']],
-  ['data', ['SQL', 'MongoDB', 'DynamoDB']],
-  ['cloud', ['AWS', 'Azure', 'Docker']],
+  ['backend', ['FastAPI', 'Pydantic', 'Node.js', 'Express', 'Spring Boot', 'REST APIs', 'JWT/OAuth']],
+  ['data', ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis', 'DuckDB']],
+  ['cloud', ['AWS (ECS, S3, Cognito)', 'Docker', 'GitHub Actions', 'CI/CD']],
+  ['tools', ['Git', 'Linux', 'Pytest', 'Jest']],
+  ['frontend', ['React', 'Angular', 'Next.js']],
 ];
 
 // icon: star | box | medal | key | skull | potion (pixel shapes in Experience.module.css)
@@ -17,21 +18,23 @@ export const experience = [
     type: 'MAIN QUEST', icon: 'star',
     company: 'Government of Ontario', team: 'Justice Technology Services', role: 'IT Systems & Programmer, Co-op',
     date: 'May 2026 – Sept 2026', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['Angular', 'Spring Boot', 'Java', 'HTML', 'REST APIs', 'Azure', 'Azure DevOps'],
     points: [
-      'Built full-stack features for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
-      'Rebuilt legacy UI as reusable components aligned with the Ontario Design System and AODA accessibility standards, now available to development teams across the Ontario government.',
-      'Diagnosed and fixed a caching bug that was silently losing data during transfers, restoring data integrity in a production justice application.',
-      'Designed a global search component that handles multiple data types with configurable filters, built once and reused across screens.',
-      'Modelled the DTOs and API contracts behind the dashboard and user-management features, and built Angular notification services on top.',
+      'Built and tested full-stack features in Angular and Spring Boot for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
+      'Rebuilt legacy UI as reusable components aligned with the Ontario Design System and AODA accessibility standards, improving page performance and making them available to development teams across the Ontario government.',
+      'Diagnosed and fixed a critical caching bug that was losing data during transfers.',
+      'Built a reusable global search component that handles multiple data types with configurable filters.',
+      'Designed the DTOs and API models behind the dashboard and user-management features, and built Angular notification services.',
     ],
   },
   {
     type: 'RAID LEADER', icon: 'star',
     company: 'NeedList.ORG', role: 'Developer / Team Lead',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['FlutterFlow', 'Google Cloud Platform', 'Balsamiq', 'Miro', 'Notion'],
     points: [
-      'Led a team of 3–4 junior developers, reviewing their code and breaking features into tasks.',
-      'Led the user-flow mapping for company profiles, charting how every user type moves through the product from the base user up, then drove a design-first build from it.',
+      'Led a team of 3–4 junior developers, reviewing their code and tasks.',
+      'Mapped the user flows for company profiles, starting from the base user level, and helped build them.',
       'Turned Figma designs into the admin portal UI.',
     ],
   },
@@ -39,18 +42,20 @@ export const experience = [
     type: 'LEVEL', icon: 'box',
     company: 'NeedList.ORG', role: 'IT Intern, Co-op',
     date: 'May 2025 – Aug 2025', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['FlutterFlow', 'Google Cloud Platform', 'Balsamiq', 'Miro', 'Notion'],
     points: [
       'Wrote specs and scoped tasks with management for the company-profiles feature.',
       'Designed the user-profile and admin-portal layouts in Balsamiq and Figma.',
       'Ran end-to-end testing across Development, Staging and Production.',
-      'Built backend features for the user leaderboard, and audited and cleaned the existing databases.',
+      'Worked with developers to build the backend for the user leaderboard, and analyzed and cleaned the existing databases.',
     ],
   },
   {
     type: 'SIDE QUEST', icon: 'medal',
     company: 'Seneca Polytechnic', role: 'Lab Assistant, OOP 244',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Ontario',
-    points: ['Supported students in object-oriented C++, helping them debug lab work and explaining core concepts.'],
+    tech: ['C++'],
+    points: ['Supported students in object-oriented C++, helping with lab assignments and course questions.'],
   },
   {
     type: 'GUIDE', icon: 'key',
@@ -65,6 +70,7 @@ export const experience = [
     type: 'BOSS FIGHT', icon: 'skull',
     company: 'Comvey (Pvt) Ltd.', role: 'Junior Front End Developer',
     date: 'Mar 2023 – Feb 2024', status: 'VICTORY', location: 'Colombo, Sri Lanka',
+    tech: ['JavaScript', 'HTML', 'CSS', 'Excel'],
     points: [
       'Shipped design and feature updates to the company website in HTML and CSS.',
       'Ran the content management system and managed the company’s Excel-based data.',
@@ -76,6 +82,7 @@ export const experience = [
     type: 'TUTORIAL', icon: 'potion',
     company: 'Comvey (Pvt) Ltd.', role: 'Intern',
     date: 'Sep 2022 – Feb 2023', status: 'COMPLETED', location: 'Colombo, Sri Lanka',
+    tech: ['JavaScript', 'HTML', 'CSS', 'Excel'],
     points: [
       'Found and fixed UI bugs reported by the team and users.',
       'Ran cross-browser compatibility testing across the website.',
@@ -89,7 +96,7 @@ const CASE = 'https://github.com/hiruneshan/Case-Studies/tree/master/';
 export const featured = [
   {
     title: 'PaperTrail', kind: 'AI · RAG · SEARCH', study: '', code: 'https://github.com/hiruneshan/papertrails', live: '', wide: true,
-    desc: 'Ask a question and get an answer from 1,044,349 arXiv papers plus any documents you upload, with links back to the sources it cites. It all runs on a laptop CPU, so I measured every stage and fixed the slow ones: a custom BM25 index took keyword search from about 1 s to 0.1 s, int8 ONNX made question embedding 14x faster, and Redis skips the LLM when a question repeats.',
+    desc: 'A document chatbot any company could run on its own documents. Admins upload files on their own page, and PaperTrail reads, embeds and indexes them automatically, sending big uploads to a cloud GPU. Users just get a simple chat, where answers cite the exact passages they came from. To prove it scales, I loaded 1,044,349 arXiv papers as the demo and tuned search to run on a laptop CPU: a custom BM25 index cut keyword search from about 1 s to 0.1 s, int8 ONNX made question embedding 14x faster, and Redis skips the LLM when a question repeats.',
     demo: { src: '/videos/papertrail.mp4', poster: '/videos/papertrail.jpg', label: 'PaperTrail demo: uploading an employee handbook, then asking questions about it' },
     stats: [['1M+', 'papers searchable'], ['97%', 'relevant picks on 98 graded questions'], ['1.7 s', 'median search and rerank'], ['21 s → 1 ms', 'LLM step on a repeat question, cached']],
     tech: ['Python', 'FAISS', 'DuckDB', 'ONNX Runtime', 'FastAPI', 'Redis', 'Kaggle GPU'],

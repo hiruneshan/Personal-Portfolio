@@ -66,3 +66,17 @@
   .tail { display: none; }
   .line { grid-template-columns: 1fr; }
 }
+
+/* phones: shorter bio, smaller photo and stack */
+@media (max-width: 600px) {
+  .more { display: none; }
+  .row { gap: 32px; }
+  .photo { aspect-ratio: 1; }
+  .bio { font-size: 16px; line-height: 1.55; }
+  .bio p + p { margin-top: 12px; }
+  .stackRow { margin-top: 48px; gap: 16px; }
+  .json { padding: 16px; font-size: 14px; line-height: 1.5; }
+  .punct, .brace { display: none; }
+  .skill { display: inline-block; }
+  .line { grid-template-columns: 80px minmax(0, 1fr); padding: 8px 0; border-top: 1px dashed var(--shadow); }
+}

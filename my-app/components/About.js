@@ -1,7 +1,11 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import portrait from '../public/images/img2.jpeg';
 import { stack } from '../data/content';
 import styles from '../styles/About.module.css';
+
+// JSON punctuation, hidden on phones where the stack reads as a plain table
+const Punct = ({ children }) => <span className={styles.punct}>{children}</span>;
 
 export default function About() {
   return (
@@ -27,15 +31,19 @@ export default function About() {
           <p>
             Hi, I recently wrapped up my studies in Computer Programming and Analysis, and I spend a good chunk of
             my time building things with code. Lately, I have been working on RAG systems, trying to make website
-            chatbots a little less frustrating, a little smarter, and hopefully free. I also enjoy finding ways to
-            simplify everyday processes for small and medium-sized businesses by building tools that make their
-            work easier.
+            chatbots a little less frustrating, a little smarter, and hopefully free.
+            <span className={styles.more}>
+              {' '}I also enjoy finding ways to simplify everyday processes for small and medium-sized businesses by
+              building tools that make their work easier.
+            </span>
           </p>
           <p>
             When I am not banging my head against a wall over a stubborn bug, you will probably find me chasing
-            sunsets, snowboarding, ice skating, or finding any excuse to enjoy the snow. I am also a big fan of
-            books, the smell of old pages, discovering new cuisines, and pretty much anything that involves good
-            food.
+            sunsets, snowboarding, ice skating, or finding any excuse to enjoy the snow.
+            <span className={styles.more}>
+              {' '}I am also a big fan of books, the smell of old pages, discovering new cuisines, and pretty much
+              anything that involves good food.
+            </span>
           </p>
         </div>
       </div>
@@ -46,12 +54,21 @@ export default function About() {
           <p>What I reach for. Every project below lists exactly what it was built with.</p>
         </div>
         <div className={`term ${styles.json}`}>
-          <div className={styles.cmd}><span className="prompt">hiru@toronto:~$</span> cat stack.json</div>
+          <div className={styles.cmd}><span className="prompt">hiru@toronto:~$</span> cat stack<span className={styles.punct}>.json</span></div>
           <div className={styles.brace}>{'{'}</div>
           {stack.map(([key, items], i) => (
             <div key={key} className={styles.line}>
-              <span className={styles.key}>"{key}":</span>
-              <span>[{items.map((x) => `"${x}"`).join(', ')}]{i < stack.length - 1 ? ',' : ''}</span>
+              <span className={styles.key}><Punct>"</Punct>{key}<Punct>":</Punct></span>
+              <span>
+                <Punct>[</Punct>
+                {items.map((x, n) => (
+                  <Fragment key={x}>
+                    {n > 0 && ' '}
+                    <span className={styles.skill}><Punct>"</Punct>{x}<Punct>"</Punct>{n < items.length - 1 && ','}</span>
+                  </Fragment>
+                ))}
+                <Punct>]{i < stack.length - 1 ? ',' : ''}</Punct>
+              </span>
             </div>
           ))}
           <div className={styles.brace}>{'}'}</div>

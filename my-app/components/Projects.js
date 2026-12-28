@@ -28,6 +28,7 @@ function Links({ p, className }) {
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
+  const [all, setAll] = useState(false);
   const shown = filter === 'All' ? more : more.filter((p) => p.kind === filter);
 
   return (
@@ -70,7 +71,7 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className={styles.carts}>
+      <div className={`${styles.carts} ${all ? '' : styles.short}`}>
         {shown.map((p) => (
           <article key={p.title} className={styles.cart}>
             <div className={styles.label} style={{ background: (LABELS[p.kind] || [])[0], color: (LABELS[p.kind] || [])[1] }}>
@@ -85,6 +86,11 @@ export default function Projects() {
           </article>
         ))}
       </div>
+      {!all && shown.length > 3 && (
+        <button className={`btn ${styles.showMore}`} onClick={() => setAll(true)}>
+          Show {shown.length - 3} more
+        </button>
+      )}
     </section>
   );
 }
