@@ -27,6 +27,13 @@
 }
 .photo:hover { filter: sepia(0.55) saturate(1.8) hue-rotate(-12deg) brightness(1.06); }
 
+/* no hover on touch screens, so the filter is always on there */
+.verb::after { content: 'hover to apply'; }
+@media (hover: none) {
+  .photo { filter: sepia(0.55) saturate(1.8) hue-rotate(-12deg) brightness(1.06); }
+  .verb::after { content: 'applied'; }
+}
+
 .caption { margin-top: 18px; font-size: 13px; color: var(--faint); }
 
 .bio { position: relative; flex: 1 1 440px; min-width: 0; font-size: 18px; line-height: 1.65; }

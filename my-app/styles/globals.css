@@ -50,6 +50,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .title { font-size: clamp(40px, 6vw, 56px); line-height: 1; margin-bottom: 56px; }
 .title span, .num { color: var(--orange); }
 
+@media (max-width: 768px) {
+  .section { padding-block: 64px; }
+  .title { margin-bottom: 36px; }
+}
+
 /* cream terminal box */
 .box {
   background: var(--cream);

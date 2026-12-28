@@ -18,7 +18,7 @@ export default function Demo({ src, poster, label, className }) {
   return (
     <video
       ref={ref} className={className} src={src} poster={poster} aria-label={label}
-      width={960} height={600} preload="none" muted loop playsInline controls
+      width={1910} height={1200} preload="none" muted loop playsInline controls
     />
   );
 }

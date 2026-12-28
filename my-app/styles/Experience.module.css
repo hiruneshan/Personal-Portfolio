@@ -60,7 +60,7 @@
 .active .type { color: var(--orange); }
 
 /* details card */
-.card { flex: 1 1 480px; min-width: 0; }
+.card { flex: 1 1 480px; min-width: 0; scroll-margin-top: 92px; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
 .role { font-family: var(--font-pixel), monospace; font-weight: 400; font-size: 38px; line-height: 1; }
 .date { padding: 4px 10px; font-size: 14px; background: var(--line); color: var(--cream); }

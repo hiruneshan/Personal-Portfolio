@@ -1,10 +1,18 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { experience } from '../data/content';
 import styles from '../styles/Experience.module.css';
 
 export default function Experience() {
   const [picked, setPicked] = useState(0);
   const role = experience[picked];
+  const card = useRef(null);
+
+  const pick = (i, button) => {
+    setPicked(i);
+    // On phones the card sits below the list, so bring it into view.
+    const stacked = card.current.getBoundingClientRect().top > button.parentElement.getBoundingClientRect().bottom;
+    if (stacked) card.current.scrollIntoView();
+  };
 
   return (
     <section id="experience" className="wrap section">
@@ -17,7 +25,7 @@ export default function Experience() {
               key={r.role + r.date}
               className={`${styles.item} ${i === picked ? styles.active : ''}`}
               aria-pressed={i === picked}
-              onClick={() => setPicked(i)}
+              onClick={(e) => pick(i, e.currentTarget)}
             >
               <span className={styles.iconBox}><span className={`${styles.icon} ${styles[r.icon]}`} /></span>
               <span className={styles.label}>
@@ -28,12 +36,12 @@ export default function Experience() {
           ))}
         </div>
 
-        <article className={`box ${styles.card}`}>
+        <article ref={card} className={`box ${styles.card}`}>
           <div className={styles.head}>
             <h3 className={styles.role}>{role.role}</h3>
             <span className={styles.date}>{role.date}</span>
           </div>
-          <p className={styles.company}>{role.company}</p>
+          <p className={styles.company}>{role.team && `${role.team} - `}{role.company}</p>
           <div className={styles.meta}>
             <span>■ {role.status}</span>
             <span>⌖ {role.location}</span>

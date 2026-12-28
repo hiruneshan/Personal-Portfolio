@@ -18,21 +18,24 @@ export default function About() {
             sizes="(max-width: 768px) 90vw, 380px"
             placeholder="blur"
           />
-          <figcaption className={styles.caption}>&gt; hover: apply yellow_filter.lut</figcaption>
+          <figcaption className={styles.caption}>&gt; <span className={styles.verb} />: yellow_filter.lut</figcaption>
         </figure>
 
         <div className={`box ${styles.bio}`}>
           <span className={styles.tail} aria-hidden="true" />
           <h3 className="px boxTitle"># about_me</h3>
           <p>
-            Hi, I’m Hiru. I just wrapped up my computer science degree, and my last internship was with the
-            Government of Ontario, building software for the province’s justice system. I like backend work, the
-            kind of bug that takes three coffees to find, and the moment a messy system finally clicks.
+            Hi, I recently wrapped up my studies in Computer Programming and Analysis, and I spend a good chunk of
+            my time building things with code. Lately, I have been working on RAG systems, trying to make website
+            chatbots a little less frustrating, a little smarter, and hopefully free. I also enjoy finding ways to
+            simplify everyday processes for small and medium-sized businesses by building tools that make their
+            work easier.
           </p>
           <p>
-            I’m a winter person who chases summer light. Snowboarding and ice skating when it’s cold, sunsets over
-            the city the rest of the year, always through a yellow filter. Most nights end with a coffee, easy on
-            the milk, and one more chapter of whatever sci-fi book I’m lost in.
+            When I am not banging my head against a wall over a stubborn bug, you will probably find me chasing
+            sunsets, snowboarding, ice skating, or finding any excuse to enjoy the snow. I am also a big fan of
+            books, the smell of old pages, discovering new cuisines, and pretty much anything that involves good
+            food.
           </p>
         </div>
       </div>

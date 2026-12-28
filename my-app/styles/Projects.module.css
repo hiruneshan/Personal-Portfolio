@@ -15,7 +15,7 @@
 .cardTop { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; }
 .kind { font-size: 13px; letter-spacing: 0.08em; color: var(--gold); }
 .links { display: flex; gap: 16px; font-size: 14px; }
-.links a { padding: 8px 0; }
+.links a { padding: 12px 0; }
 
 .cardTitle { font-size: 38px; line-height: 1; }
 
@@ -34,6 +34,13 @@
 .stats dd { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .desc { font-size: 16px; line-height: 1.6; color: rgba(245, 251, 230, 0.82); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; color: var(--orange); }
+
+@media (max-width: 600px) {
+  .card { padding: 20px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .stats dt { font-size: 28px; }
+  .filter { min-height: 44px; }
+}
 
 /* cartridges */
 .moreHead {
@@ -92,7 +99,7 @@
   color: var(--line);
   border: 3px solid var(--line);
 }
-.cartKind { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.cartKind { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
 .cartTitle { font-family: var(--font-pixel), monospace; font-weight: 400; font-size: 28px; line-height: 1; }
 .cartDesc { font-size: 14px; line-height: 1.5; }
 
@@ -106,4 +113,4 @@
   color: var(--muted);
 }
 .cartLinks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; flex-shrink: 0; }
-.cartLinks a { padding: 6px 0; font-size: 13px; }
+.cartLinks a { padding: 12px 0; font-size: 13px; }
