@@ -12,7 +12,11 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className={styles.nav}>
+    // any tap outside the toggle closes the menu; .menuOpen covers the page to catch it
+    <header
+      className={`${styles.nav} ${open ? styles.menuOpen : ''}`}
+      onClick={(e) => { if (!e.target.closest('button')) setOpen(false); }}
+    >
       <div className={styles.bar}>
         <a href="#top" className={`pxBig ${styles.logo}`}>HW</a>
         <button
@@ -26,7 +30,7 @@ export default function Nav() {
         </button>
         <nav id="site-menu" aria-label="Sections" className={`${styles.links} ${open ? styles.open : ''}`}>
           {links.map(([id, label], i) => (
-            <a key={id} href={`#${id}`} className={`px ${styles.link}`} onClick={() => setOpen(false)}>
+            <a key={id} href={`#${id}`} className={`px ${styles.link}`}>
               <span className="num">0{i + 1}.</span> {label}
             </a>
           ))}

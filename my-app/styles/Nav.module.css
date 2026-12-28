@@ -49,6 +49,7 @@
   .links {
     display: none;
     position: absolute;
+    z-index: 1;
     top: 72px;
     left: 0;
     right: 0;
@@ -59,4 +60,5 @@
     border-bottom: 2px solid var(--shadow);
   }
   .open { display: flex; }
+  .menuOpen::after { content: ''; position: absolute; top: 72px; left: 0; right: 0; height: calc(100dvh - 72px); }
 }

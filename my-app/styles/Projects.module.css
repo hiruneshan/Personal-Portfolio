@@ -114,3 +114,10 @@
 }
 .cartLinks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; flex-shrink: 0; }
 .cartLinks a { padding: 12px 0; font-size: 13px; }
+
+/* phones: the first three cartridges, then a button for the rest */
+.showMore { display: none; }
+@media (max-width: 600px) {
+  .short .cart:nth-child(n + 4) { display: none; }
+  .showMore { display: flex; justify-content: center; width: 100%; margin-top: 28px; background: none; font: inherit; cursor: pointer; }
+}
