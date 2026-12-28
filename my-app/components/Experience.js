@@ -51,6 +51,11 @@ export default function Experience() {
                 <ul className={styles.points}>
                   {r.points.map((p) => <li key={p}>{p}</li>)}
                 </ul>
+                {r.tech && (
+                  <div className={styles.tags}>
+                    {r.tech.map((t) => <span key={t} className="chip">{t}</span>)}
+                  </div>
+                )}
               </article>
             )}
           </Fragment>

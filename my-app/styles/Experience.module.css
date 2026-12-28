@@ -82,6 +82,8 @@
 .points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); font-size: 16px; line-height: 1.55; }
 .points li::before { content: '▸'; color: var(--ember); }
 
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; color: #0d5f63; }
+
 /* tablets and phones: details open under the tapped job */
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

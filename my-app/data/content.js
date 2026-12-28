@@ -18,8 +18,9 @@ export const experience = [
     type: 'MAIN QUEST', icon: 'star',
     company: 'Government of Ontario', team: 'Justice Technology Services', role: 'IT Systems & Programmer, Co-op',
     date: 'May 2026 – Sept 2026', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['Angular', 'Spring Boot', 'Java', 'HTML', 'REST APIs', 'Azure', 'Azure DevOps'],
     points: [
-      'Built and tested full-stack features for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
+      'Built and tested full-stack features in Angular and Spring Boot for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
       'Rebuilt legacy UI as reusable components aligned with the Ontario Design System and AODA accessibility standards, improving page performance and making them available to development teams across the Ontario government.',
       'Diagnosed and fixed a critical caching bug that was losing data during transfers.',
       'Built a reusable global search component that handles multiple data types with configurable filters.',
@@ -30,6 +31,7 @@ export const experience = [
     type: 'RAID LEADER', icon: 'star',
     company: 'NeedList.ORG', role: 'Developer / Team Lead',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['FlutterFlow', 'Google Cloud Platform', 'Balsamiq', 'Miro', 'Notion'],
     points: [
       'Led a team of 3–4 junior developers, reviewing their code and tasks.',
       'Mapped the user flows for company profiles, starting from the base user level, and helped build them.',
@@ -40,6 +42,7 @@ export const experience = [
     type: 'LEVEL', icon: 'box',
     company: 'NeedList.ORG', role: 'IT Intern, Co-op',
     date: 'May 2025 – Aug 2025', status: 'COMPLETED', location: 'Toronto, Canada',
+    tech: ['FlutterFlow', 'Google Cloud Platform', 'Balsamiq', 'Miro', 'Notion'],
     points: [
       'Wrote specs and scoped tasks with management for the company-profiles feature.',
       'Designed the user-profile and admin-portal layouts in Balsamiq and Figma.',
@@ -51,6 +54,7 @@ export const experience = [
     type: 'SIDE QUEST', icon: 'medal',
     company: 'Seneca Polytechnic', role: 'Lab Assistant, OOP 244',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Ontario',
+    tech: ['C++'],
     points: ['Supported students in object-oriented C++, helping with lab assignments and course questions.'],
   },
   {
@@ -66,6 +70,7 @@ export const experience = [
     type: 'BOSS FIGHT', icon: 'skull',
     company: 'Comvey (Pvt) Ltd.', role: 'Junior Front End Developer',
     date: 'Mar 2023 – Feb 2024', status: 'VICTORY', location: 'Colombo, Sri Lanka',
+    tech: ['JavaScript', 'HTML', 'CSS', 'Excel'],
     points: [
       'Shipped design and feature updates to the company website in HTML and CSS.',
       'Ran the content management system and managed the company’s Excel-based data.',
@@ -77,6 +82,7 @@ export const experience = [
     type: 'TUTORIAL', icon: 'potion',
     company: 'Comvey (Pvt) Ltd.', role: 'Intern',
     date: 'Sep 2022 – Feb 2023', status: 'COMPLETED', location: 'Colombo, Sri Lanka',
+    tech: ['JavaScript', 'HTML', 'CSS', 'Excel'],
     points: [
       'Found and fixed UI bugs reported by the team and users.',
       'Ran cross-browser compatibility testing across the website.',
