@@ -17,6 +17,7 @@ export default function Experience() {
   return (
     <section id="experience" className="wrap section">
       <h2 className="px title"><span>02.</span> Quest Log</h2>
+      <p className="lead">Where I have worked so far. Pick a quest to see what I did.</p>
 
       <div className={styles.layout}>
         <div className={styles.list}>

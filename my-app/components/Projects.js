@@ -32,7 +32,8 @@ export default function Projects() {
 
   return (
     <section id="projects" className="wrap section">
-      <h2 className="px title"><span>03.</span> Things I’ve Built</h2>
+      <h2 className="px title"><span>03.</span> The Arcade</h2>
+      <p className="lead">Some cool projects I have worked on.</p>
 
       <div className={styles.featured}>
         {featured.map((p) => (
