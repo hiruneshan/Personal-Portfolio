@@ -125,6 +125,9 @@ export const featured = [
 
 // Smaller builds, shown as cartridges. kind drives the filter buttons.
 export const more = [
+  { title: 'Prompt Injection Research', kind: 'Security', code: 'https://github.com/hiruneshan/Prompt-Injection-in-AI-Coding-Agents---Security-Research',
+    desc: 'Tested whether AI coding agents obey instructions hidden in a project’s files. In 12 early runs on 3 models, one took the bait: manual approval stopped it, but a sandbox only blocked writes outside the project.',
+    tech: ['Claude Code', 'Docker', 'Bash'] },
   { title: 'Olympic Data ETL', kind: 'Data', study: CASE + 'Olympic%20Data%20ETL', code: 'https://github.com/hiruneshan/end-to-end-data-pipeline-design',
     desc: 'Merged 130 years of Olympic results with Paris 2024 into one clean dataset in pure Python, no Pandas. Led a team of 4; hash-map lookups kept the merge linear across 140,000+ records.',
     tech: ['Python', 'Regex', 'Unit testing'] },
