@@ -1,0 +1,68 @@
+.row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
+
+.figure { position: relative; flex: 0 1 380px; min-width: 260px; margin: 0; padding: 8px; }
+
+.corner {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  background: var(--orange);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border: 4px solid var(--line);
+  box-shadow: 8px 8px 0 var(--shadow);
+  filter: grayscale(1);
+  transition: filter 0.6s;
+}
+.photo:hover { filter: sepia(0.55) saturate(1.8) hue-rotate(-12deg) brightness(1.06); }
+
+/* no hover on touch screens, so the filter is always on there */
+.verb::after { content: 'hover to apply'; }
+@media (hover: none) {
+  .photo { filter: sepia(0.55) saturate(1.8) hue-rotate(-12deg) brightness(1.06); }
+  .verb::after { content: 'applied'; }
+}
+
+.caption { margin-top: 18px; font-size: 13px; color: var(--faint); }
+
+.bio { position: relative; flex: 1 1 440px; min-width: 0; font-size: 18px; line-height: 1.65; }
+.bio p + p { margin-top: 18px; }
+
+/* speech-bubble tail pointing at the photo */
+.tail {
+  position: absolute;
+  top: 60px;
+  left: -19px;
+  width: 30px;
+  height: 30px;
+  background: var(--cream);
+  border-left: 4px solid var(--line);
+  border-bottom: 4px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.stackRow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 56px; margin-top: 72px; }
+.stackIntro { flex: 1 1 260px; min-width: 0; }
+.stackIntro p { max-width: 340px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+.json { flex: 2 1 520px; min-width: 0; font-size: 16px; line-height: 2; }
+.cmd { margin-bottom: 8px; }
+.brace { color: rgba(245, 251, 230, 0.55); }
+.line { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 12px; padding-left: 24px; }
+.key { color: var(--gold); }
+
+@media (max-width: 768px) {
+  .tail { display: none; }
+  .line { grid-template-columns: 1fr; }
+}
