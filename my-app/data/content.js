@@ -88,6 +88,13 @@ const CASE = 'https://github.com/hiruneshan/Case-Studies/tree/master/';
 // Leave study/code/live empty ('') to hide that link.
 export const featured = [
   {
+    title: 'PaperTrail', kind: 'AI · RAG · SEARCH', study: '', code: 'https://github.com/hiruneshan/papertrails', live: '', wide: true,
+    desc: 'Ask a question and get an answer from 1,044,349 arXiv papers plus any documents you upload, with links back to the sources it cites. It all runs on a laptop CPU, so I measured every stage and fixed the slow ones: a custom BM25 index took keyword search from about 1 s to 0.1 s, int8 ONNX made question embedding 14x faster, and Redis skips the LLM when a question repeats.',
+    demo: { src: '/videos/papertrail.mp4', poster: '/videos/papertrail.jpg', label: 'PaperTrail demo: uploading an employee handbook, then asking how many holiday days employees get' },
+    stats: [['1M+', 'papers searchable'], ['97%', 'relevant picks on 98 graded questions'], ['1.7 s', 'median search and rerank'], ['21 s → 1 ms', 'LLM step on a repeat question, cached']],
+    tech: ['Python', 'FAISS', 'DuckDB', 'ONNX Runtime', 'FastAPI', 'Redis', 'Kaggle GPU'],
+  },
+  {
     title: 'Interview Coach', kind: 'AI · MULTI-AGENT', study: CASE + 'Interview%20Coach', code: '', live: '',
     desc: 'A multi-agent mock interviewer. It reads your resume and the job posting, researches the company, interviews you in three stages, then a separate model grades every answer. Limits are enforced in code, and each grade must quote you word for word: all 18 quotes checked out in testing.',
     tech: ['Python', 'OpenAI SDK', 'Pydantic', 'Tavily', 'OpenRouter'],

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { featured, more } from '../data/content';
+import Demo from './Demo';
 import styles from '../styles/Projects.module.css';
 
 // Label [background, text] per kind. A new kind falls back to cream.
@@ -35,13 +36,21 @@ export default function Projects() {
 
       <div className={styles.featured}>
         {featured.map((p) => (
-          <article key={p.title} className={styles.card}>
+          <article key={p.title} className={`${styles.card} ${p.wide ? styles.wide : ''}`}>
             <div className={styles.cardTop}>
               <span className={styles.kind}>{p.kind}</span>
               <Links p={p} className={styles.links} />
             </div>
             <h3 className={`px ${styles.cardTitle}`}>{p.title}</h3>
             <p className={styles.desc}>{p.desc}</p>
+            {p.demo && <Demo {...p.demo} className={styles.demo} />}
+            {p.stats && (
+              <dl className={styles.stats}>
+                {p.stats.map(([num, label]) => (
+                  <div key={label}><dt className="px">{num}</dt><dd>{label}</dd></div>
+                ))}
+              </dl>
+            )}
             <div className={styles.tags}>
               {p.tech.map((t) => <span key={t} className="chip">{t}</span>)}
             </div>
