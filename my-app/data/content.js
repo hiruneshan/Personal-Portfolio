@@ -1,14 +1,15 @@
 // All page copy lives here, so text changes never touch the components.
 
 export const stack = [
-  ['languages', ['Python', 'TypeScript', 'JavaScript', 'Java', 'C++', 'C']],
-  ['ai', ['RAG', 'LLM agents', 'tool calling', 'LLM evals']],
-  ['llm_apis', ['OpenAI API', 'Claude API', 'OpenAI Agents SDK']],
+  ['languages', ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C++', 'C', 'Bash']],
+  ['ai', ['RAG', 'LLM agents', 'tool calling', 'structured outputs', 'LLM evals']],
+  ['ai_tools', ['OpenAI SDK', 'OpenAI Agents SDK', 'OpenRouter', 'ONNX Runtime', 'TensorFlow/Keras']],
   ['retrieval', ['embeddings', 'hybrid search', 'reranking', 'FAISS', 'ChromaDB']],
-  ['frontend', ['React', 'Angular', 'HTML', 'CSS']],
-  ['backend', ['Node.js', 'Express', 'REST APIs']],
-  ['data', ['SQL', 'MongoDB', 'DynamoDB']],
-  ['cloud', ['AWS', 'Azure', 'Docker']],
+  ['backend', ['FastAPI', 'Pydantic', 'Node.js', 'Express', 'Spring Boot', 'REST APIs', 'JWT/OAuth']],
+  ['data', ['PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis', 'DuckDB']],
+  ['cloud', ['AWS (ECS, S3, Cognito)', 'Docker', 'GitHub Actions', 'CI/CD']],
+  ['tools', ['Git', 'Linux', 'Pytest', 'Jest']],
+  ['frontend', ['React', 'Angular', 'Next.js']],
 ];
 
 // icon: star | box | medal | key | skull | potion (pixel shapes in Experience.module.css)
@@ -18,11 +19,11 @@ export const experience = [
     company: 'Government of Ontario', team: 'Justice Technology Services', role: 'IT Systems & Programmer, Co-op',
     date: 'May 2026 – Sept 2026', status: 'COMPLETED', location: 'Toronto, Canada',
     points: [
-      'Built full-stack features for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
-      'Rebuilt legacy UI as reusable components aligned with the Ontario Design System and AODA accessibility standards, now available to development teams across the Ontario government.',
-      'Diagnosed and fixed a caching bug that was silently losing data during transfers, restoring data integrity in a production justice application.',
-      'Designed a global search component that handles multiple data types with configurable filters, built once and reused across screens.',
-      'Modelled the DTOs and API contracts behind the dashboard and user-management features, and built Angular notification services on top.',
+      'Built and tested full-stack features for eHub 2.0 and eSearch Warrant, two production applications in Ontario’s justice sector.',
+      'Rebuilt legacy UI as reusable components aligned with the Ontario Design System and AODA accessibility standards, improving page performance and making them available to development teams across the Ontario government.',
+      'Diagnosed and fixed a critical caching bug that was losing data during transfers.',
+      'Built a reusable global search component that handles multiple data types with configurable filters.',
+      'Designed the DTOs and API models behind the dashboard and user-management features, and built Angular notification services.',
     ],
   },
   {
@@ -30,8 +31,8 @@ export const experience = [
     company: 'NeedList.ORG', role: 'Developer / Team Lead',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Canada',
     points: [
-      'Led a team of 3–4 junior developers, reviewing their code and breaking features into tasks.',
-      'Led the user-flow mapping for company profiles, charting how every user type moves through the product from the base user up, then drove a design-first build from it.',
+      'Led a team of 3–4 junior developers, reviewing their code and tasks.',
+      'Mapped the user flows for company profiles, starting from the base user level, and helped build them.',
       'Turned Figma designs into the admin portal UI.',
     ],
   },
@@ -43,14 +44,14 @@ export const experience = [
       'Wrote specs and scoped tasks with management for the company-profiles feature.',
       'Designed the user-profile and admin-portal layouts in Balsamiq and Figma.',
       'Ran end-to-end testing across Development, Staging and Production.',
-      'Built backend features for the user leaderboard, and audited and cleaned the existing databases.',
+      'Worked with developers to build the backend for the user leaderboard, and analyzed and cleaned the existing databases.',
     ],
   },
   {
     type: 'SIDE QUEST', icon: 'medal',
     company: 'Seneca Polytechnic', role: 'Lab Assistant, OOP 244',
     date: 'Sep 2025 – Jan 2026', status: 'COMPLETED', location: 'Toronto, Ontario',
-    points: ['Supported students in object-oriented C++, helping them debug lab work and explaining core concepts.'],
+    points: ['Supported students in object-oriented C++, helping with lab assignments and course questions.'],
   },
   {
     type: 'GUIDE', icon: 'key',
